@@ -1,0 +1,117 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#10182b">
+<title>My English Teacher AI</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#10182b;color:white;
+ font-family:Arial,sans-serif;
+}
+header{
+ padding:22px;background:#172440;
+ font-size:20px;font-weight:bold;
+}
+main{max-width:480px;margin:auto;padding:22px}
+.teacher{text-align:center;padding:35px 0}
+.avatar{
+ width:100px;height:100px;border-radius:50%;
+ background:#263e68;margin:auto;
+ display:grid;place-items:center;font-size:48px
+}
+h1{font-size:26px}
+.subtitle{color:#aebbd2}
+.chat{
+ background:#192742;border-radius:20px;
+ padding:18px;min-height:220px;
+}
+.message{
+ background:#263b5d;padding:15px;
+ border-radius:14px;line-height:1.7;
+ margin:10px 0;
+}
+.controls{text-align:center;padding:35px 0}
+.mic{
+ width:85px;height:85px;border:0;
+ border-radius:50%;background:#2879e8;
+ color:white;font-size:35px;
+}
+.mic:active{background:#e64c65}
+button{cursor:pointer}
+#status{color:#bdc9dd;font-size:14px}
+footer{text-align:center;color:#8192ad;font-size:12px}
+</style>
+</head>
+<body>
+<header>🎓 My English Teacher AI</header>
+<main>
+<section class="teacher">
+<div class="avatar">👨‍🏫</div>
+<h1>English Teacher</h1>
+<p class="subtitle">Your personal AI English tutor</p>
+</section>
+
+<section class="chat" id="chat">
+<div class="message">
+Hello! Welcome to your English class.
+<br><br>
+I'm your personal English teacher.
+<br>
+Let's practice together!
+</div>
+</section>
+
+<section class="controls">
+<button class="mic" id="mic">🎙️</button>
+<p id="status">Tap the microphone to speak</p>
+</section>
+<footer>Learn English every day. Improve step by step.</footer>
+</main>
+
+<script>
+const mic=document.getElementById("mic");
+const chat=document.getElementById("chat");
+const status=document.getElementById("status");
+
+const Recognition=
+window.SpeechRecognition||
+window.webkitSpeechRecognition;
+
+if(Recognition){
+ const rec=new Recognition();
+ rec.lang="en-US";
+ rec.continuous=false;
+
+ mic.onclick=()=>{
+  try{rec.start()}catch(e){}
+ };
+
+ rec.onstart=()=>{
+  status.textContent="Listening...";
+ };
+
+ rec.onresult=(e)=>{
+  const words=e.results[0][0].transcript;
+  const user=document.createElement("div");
+  user.className="message";
+  user.textContent="You: "+words;
+  chat.appendChild(user);
+  status.textContent="Your speech was recognized!";
+ };
+
+ rec.onerror=(e)=>{
+  status.textContent="Microphone error: "+e.error;
+ };
+ rec.onend=()=>{
+  mic.style.background="#2879e8";
+ };
+}else{
+ status.textContent="Please use Chrome for speech recognition.";
+}
+</script>
+</body>
+</html>
